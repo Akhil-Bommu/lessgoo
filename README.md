@@ -71,8 +71,7 @@ Open http://localhost:3000. To deploy, see [TEAM_GUIDE.md](TEAM_GUIDE.md).
 | Bhavitha Sri Devarakonda | Django settings, database models, seed data |
 | Purohit Shripriya | Signup, login, ID upload, admin APIs |
 | Bommu Akhil (lead) | Trips, fare split, chat, safety APIs |
-| Bhavitha Sri Devarakonda | React screens, animations, PWA |
-
+| G Meghana Reddy | React screens, animations, PWA |
 **Services:** Brevo (email codes), Neon (PostgreSQL), Render (hosting).
 
 **Thanks to:** React, Django REST Framework, Tailwind CSS, Lucide icons, and the Bricolage Grotesque and DM Sans fonts.
