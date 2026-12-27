@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { LocationItem, Trip, TripMember } from './types';
 
 const btn = 'inline-flex min-h-[44px] items-center justify-center rounded-2xl border-2 border-[#111111] px-3 text-center text-xs font-extrabold text-[#111111]';
@@ -16,6 +16,96 @@ function uberLink(from: LocationItem, to: LocationItem) {
   return `https://m.uber.com/ul/?${q}`;
 }
 
+type Check = { phase: 'off' | 'waiting' | 'asking' | 'alarm'; until: number; missed: number };
+
+function SafetyCheck({ night, onAlarm }: { night: boolean; onAlarm: () => void }) {
+  const [check, setCheck] = useState<Check>({ phase: 'off', until: 0, missed: 0 });
+  const [minutes, setMinutes] = useState(10);
+  const [now, setNow] = useState(Date.now());
+  const audio = useRef<AudioContext | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+
+  const wait = () => setCheck({ phase: 'waiting', until: Date.now() + minutes * 60000, missed: 0 });
+  const alarm = () => setCheck({ phase: 'alarm', until: 0, missed: 3 });
+  const stop = () => setCheck({ phase: 'off', until: 0, missed: 0 });
+
+  const beep = () => {
+    navigator.vibrate?.([300, 150, 300]);
+    const ctx = audio.current;
+    if (!ctx) return;
+    const tone = ctx.createOscillator();
+    tone.frequency.value = 880;
+    tone.connect(ctx.destination);
+    tone.start();
+    tone.stop(ctx.currentTime + 0.4);
+  };
+
+  const start = () => {
+    try {
+      audio.current ??= new AudioContext();
+    } catch {
+      audio.current = null;
+    }
+    wait();
+  };
+
+  useEffect(() => {
+    if (check.phase === 'off') return;
+    const timer = setInterval(() => {
+      const time = Date.now();
+      setNow(time);
+      if (check.phase === 'asking' || check.phase === 'alarm') beep();
+      if (check.phase === 'waiting' && time >= check.until) {
+        setCheck({ phase: 'asking', until: time + 60000, missed: 0 });
+      } else if (check.phase === 'asking' && time >= check.until) {
+        const missed = check.missed + 1;
+        if (missed >= 3) alarm();
+        else setCheck({ phase: 'asking', until: time + 60000, missed });
+      }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [check]);
+
+  useEffect(() => {
+    if (check.phase === 'asking' || check.phase === 'alarm') box.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (check.phase === 'alarm') onAlarm();
+  }, [check.phase]);
+
+  const left = Math.max(0, Math.ceil((check.until - now) / 1000));
+
+  return (
+    <div ref={box} className={`space-y-2 rounded-2xl border-2 border-[#111111] p-3 ${check.phase === 'asking' || check.phase === 'alarm' ? 'bg-[#FFC83D]' : 'bg-white'}`}>
+      {check.phase === 'off' && (
+        <>
+          <div className="text-xs font-extrabold text-[#111111]">{night ? 'Night ride: turn on safety check-ins' : 'Safety check-ins'}</div>
+          <select className="w-full rounded-xl border-2 border-[#111111] bg-white p-2 text-xs font-bold" value={minutes} onChange={(e) => setMinutes(Number(e.target.value))}>
+            <option value={10}>Ask me every 10 minutes</option>
+            <option value={1}>Every 1 minute (demo)</option>
+          </select>
+          <button type="button" className={`${btn} w-full bg-[#C9E265]`} onClick={start}>Start check-ins</button>
+        </>
+      )}
+      {check.phase === 'waiting' && <div className="text-xs font-bold text-[#111111]">Check-ins on. Next one in {left}s.</div>}
+      {check.phase === 'asking' && (
+        <>
+          <div className="text-base font-extrabold text-[#111111]">Are you OK? ({check.missed + 1} of 3, {left}s)</div>
+          <div className="grid grid-cols-2 gap-2">
+            <button type="button" className={`${btn} bg-[#C9E265]`} onClick={wait}>Yes, I am OK</button>
+            <button type="button" className={`${btn} bg-[#FF4D7D]`} onClick={alarm}>No, help me</button>
+          </div>
+        </>
+      )}
+      {check.phase === 'alarm' && (
+        <div className="text-sm font-extrabold text-[#111111]">Help needed. Nobody has been told yet: use the buttons below.</div>
+      )}
+      {check.phase !== 'off' && (
+        <button type="button" className="text-xs font-bold underline" onClick={stop}>Stop check-ins</button>
+      )}
+      <p className="text-[11px] text-[#4A4842]">Works only while this ride stays open on your screen.</p>
+    </div>
+  );
+}
+
 export default function RideTools({ trip, members, myId }: { trip: Trip; members: TripMember[]; myId: string }) {
   const [sos, setSos] = useState(false);
   const [spot, setSpot] = useState('');
@@ -26,6 +116,8 @@ export default function RideTools({ trip, members, myId }: { trip: Trip; members
   const names = members.map((m) => m.fullName).join(', ');
   const maps = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(`${trip.fromLocation.name}, Hyderabad`)}&destination=${encodeURIComponent(`${trip.toLocation.name}, Hyderabad`)}`;
   const wa = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+  const hour = Number(new Date(trip.departureAt).toLocaleString('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Kolkata' }));
 
   const openSos = () => {
     setSos(true);
@@ -52,6 +144,8 @@ export default function RideTools({ trip, members, myId }: { trip: Trip; members
         Share ride on WhatsApp
       </a>
 
+      <SafetyCheck night={hour >= 21 || hour < 6} onAlarm={openSos} />
+
       {!sos ? (
         <button type="button" className={`${btn} w-full bg-[#FF4D7D]`} onClick={openSos}>SOS / I need help</button>
       ) : (
@@ -63,6 +157,9 @@ export default function RideTools({ trip, members, myId }: { trip: Trip; members
           {others.filter((m) => m.phone).map((m) => (
             <a key={m.userId} className={`${btn} w-full bg-white`} href={`tel:${m.phone}`}>Call {m.fullName}</a>
           ))}
+          {!spot && (
+            <button type="button" className={`${btn} w-full bg-white`} onClick={openSos}>Try location again</button>
+          )}
           <p className="text-[11px] text-[#4A4842]">{note} Nothing is sent to police automatically.</p>
           <button type="button" className="text-xs font-bold underline" onClick={() => setSos(false)}>Close</button>
         </div>
