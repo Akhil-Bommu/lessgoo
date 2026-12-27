@@ -12,6 +12,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { apiFetch, ApiError } from './api';
+import RideTools from './RideTools';
 import type { JoinRequestItem, Trip, TripMember, User } from './types';
 import { Badge, BottomSheet, Button, Card, ErrorState, formatRupees, Input, SkeletonCard, useToast } from './ui';
 
@@ -317,7 +318,9 @@ export default function TripDetailSheet({
               </Button>
             </div>
           )}
-
+                  {trip.isMember && (trip.status === 'OPEN' || trip.status === 'FULL') && (
+            <RideTools trip={trip} members={members} myId={currentUser.id} />
+          )}
           {/* Join Request Form (for non-members) */}
           {!trip.isMember && trip.status === 'OPEN' && trip.availableSeats > 0 && !trip.myPendingRequestId && (
             <Card color="#FFFFFF">
