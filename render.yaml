@@ -2,6 +2,7 @@ services:
   - type: web
     name: lessgoo
     runtime: docker
+    region: singapore
     plan: free
     healthCheckPath: /api/v1/health
     envVars:
