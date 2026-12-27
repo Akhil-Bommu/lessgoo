@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: lessgoo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+      - key: SEED_DEMO
+        value: "true"
+      - key: SHOW_OTP_ON_SCREEN
+        value: "false"
