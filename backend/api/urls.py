@@ -1,0 +1,53 @@
+from django.urls import path
+
+from . import views_admin as adm
+from . import views_auth as auth
+from . import views_social as social
+from . import views_trips as trips
+
+urlpatterns = [
+    path("health", adm.health),
+    path("auth/signup", auth.signup),
+    path("auth/verify-otp", auth.verify_otp),
+    path("auth/resend-otp", auth.resend_otp),
+    path("auth/upload-id", auth.upload_id),
+    path("auth/login", auth.login),
+    path("auth/logout", auth.logout),
+    path("auth/forgot-password", auth.forgot_password),
+    path("auth/reset-password", auth.reset_password),
+    path("auth/me", auth.me),
+    path("colleges", trips.colleges),
+    path("locations", trips.locations),
+    path("trips", trips.create_trip),
+    path("trips/search", trips.search),
+    path("notify-alerts", trips.notify_alert),
+    path("trips/<str:trip_id>", trips.trip_detail),
+    path("trips/<str:trip_id>/requests", trips.request_seat),
+    path("trips/<str:trip_id>/cancel", trips.cancel),
+    path("trips/<str:trip_id>/leave", trips.leave),
+    path("trips/<str:trip_id>/edit", trips.edit),
+    path("trips/<str:trip_id>/reconfirm", trips.reconfirm),
+    path("trips/<str:trip_id>/fare-split", trips.fare_split),
+    path("trips/<str:trip_id>/fare-split/<str:share_id>", trips.mark_share),
+    path("trips/<str:trip_id>/messages", social.messages),
+    path("requests/<str:request_id>/accept", trips.accept),
+    path("requests/<str:request_id>/decline", trips.decline),
+    path("requests/<str:request_id>/withdraw", trips.withdraw),
+    path("requests/<str:request_id>/remind", trips.remind),
+    path("me/trips", trips.my_trips),
+    path("me/profile", social.profile),
+    path("notifications", social.notifications),
+    path("notifications/read-all", social.read_all),
+    path("notifications/<str:notification_id>/read", social.read_one),
+    path("safety/report", social.report),
+    path("safety/blocks", social.blocks),
+    path("safety/blocks/<str:user_id>", social.unblock),
+    path("admin/overview", adm.overview),
+    path("admin/locations/coordinates.csv", adm.coordinates_csv),
+    path("admin/locations/import-coordinates", adm.import_coordinates),
+    path("admin/locations/<str:location_id>", adm.patch_location),
+    path("admin/id-verifications/<str:verification_id>/review", adm.review_id),
+    path("admin/college-students", adm.save_student),
+    path("admin/users/<str:user_id>/suspend", adm.suspend),
+    path("admin/reports/<str:report_id>/resolve", adm.resolve_report),
+]
