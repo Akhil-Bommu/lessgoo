@@ -22,12 +22,13 @@ lessgoo connects verified students of the same college. Sign up and upload your 
 
 ## ✨ Key features
 
-<img src="docs/features.svg" alt="Verified students only, shared trips, exact fare split" width="100%">
+<img src="docs/features.svg" alt="Verified only, shared trips, fare split, female-only rides" width="100%">
 
 - **Verified only:** email code and college ID check.
 - **Shared trips:** post a ride or request a seat, with group chat.
 - **Fare split:** exact shares, marked as paid.
 Verified only, shared trips, fare split, female-only rides
+- **Female only:** rides hidden from male accounts.
 
 ## 🟣 Built with
 
@@ -73,6 +74,7 @@ Open http://localhost:3000. To deploy, see [TEAM_GUIDE.md](TEAM_GUIDE.md).
 | Purohit Shripriya | Signup, login, ID upload, admin APIs |
 | Bommu Akhil (lead) | Trips, fare split, chat, safety APIs |
 | G Meghana Reddy | React screens, animations, PWA |
+
 **Services:** Brevo (email codes), Neon (PostgreSQL), Render (hosting).
 
 **Thanks to:** React, Django REST Framework, Tailwind CSS, Lucide icons, and the Bricolage Grotesque and DM Sans fonts.
