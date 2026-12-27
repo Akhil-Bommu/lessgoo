@@ -27,7 +27,6 @@ lessgoo connects verified students of the same college. Sign up and upload your 
 - **Verified only:** email code and college ID check.
 - **Shared trips:** post a ride or request a seat, with group chat.
 - **Fare split:** exact shares, marked as paid.
-Verified only, shared trips, fare split, female-only rides
 - **Female only:** rides hidden from male accounts.
 
 ## 🟣 Built with
