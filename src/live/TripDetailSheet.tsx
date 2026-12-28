@@ -199,7 +199,7 @@ export default function TripDetailSheet({
         method: 'PATCH',
         body: { totalFarePaise: Math.round(Number(editFare) * 100) },
       });
-      showToast('Trip updated! Joined members asked to reconfirm.', 'success');
+      showToast('Fare updated!', 'success');
       setShowEdit(false);
       load();
       onMutated();

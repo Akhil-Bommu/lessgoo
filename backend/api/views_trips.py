@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from .common import (ACTIVE, CONFLICT_WINDOW, ApiError, audit, check_route, free_seat, ist_date, is_blocked, is_member,
                      location_json, lock_trip, notify, parse_time, recalculate_fares, route, run_maintenance,
                      trip_json, trips_qs)
-from .models import CancellationLog, FareShare, JoinRequest, Location, NotifyAlert, Trip, TripMember, User
+from .models import AuditLog, CancellationLog, FareShare, JoinRequest, Location, NotifyAlert, Trip, TripMember, User
 
 
 def number(value, code, message, low, high):
@@ -325,6 +325,21 @@ def edit(request, trip_id):
     if not changed:
         return Response({"trip": trip_json(trip, user), "reconfirmRequired": False})
     now = timezone.now()
+    if trip.departure_at <= now:
+        # Ride has left: record the real fare once, without asking anyone to reconfirm.
+        before = Trip.objects.get(id=trip.id).total_fare_paise
+        if AuditLog.objects.filter(action="FINAL_FARE", target_id=trip.id).exists():
+            raise ApiError("final_fare_set", "The final fare was already entered.", 409)
+        if trip.total_fare_paise * 100 > before * 120:
+            raise ApiError("fare_too_high", "The final fare can be at most 20% above the agreed fare.")
+        trip.version += 1
+        trip.save()
+        recalculate_fares(trip)
+        audit(user, "FINAL_FARE", "Trip", trip.id, f"{before} to {trip.total_fare_paise} paise")
+        for member in TripMember.objects.filter(trip=trip, left_at=None, role="JOINER"):
+            notify(member.user_id, "FINAL_FARE", "Final fare entered",
+                   f"Total is now Rs {trip.total_fare_paise / 100:.0f}. Check your share.", trip)
+        return Response({"trip": trip_json(trip, user), "reconfirmRequired": False})
     deadline = min(now + timedelta(hours=2), trip.departure_at - timedelta(minutes=30))
     trip.reconfirm_deadline = max(deadline, now + timedelta(minutes=15))
     trip.version += 1
