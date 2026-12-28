@@ -129,6 +129,11 @@ def signup(request):
             raise ApiError(code, f"An account already exists for this {key.replace('_', ' ')}.", 409,
                            {label: ["Already registered."]})
 
+    # Only students on the college list get an account and an email code.
+    row = CollegeStudent.objects.filter(roll_number=roll, college=college).first()
+    if not row or row.official_email.lower() != email:
+        raise ApiError("email_not_recognized", "Your details don't match your college's student list.", 403)
+
     user = User.objects.create(full_name=name, roll_number=roll, email=email, phone=phone, gender=gender,
                                college=college, password=make_password(password))
     code = new_otp(user, "SIGNUP")
