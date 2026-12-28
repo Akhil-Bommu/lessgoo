@@ -414,7 +414,7 @@ export default function OnboardingFlow({
 
               <div className="grid w-full max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
                 {[
-                  { icon: ShieldCheck, title: 'Verified students', desc: 'Roll list check + ID card fallback.', bg: '#FFC83D' },
+                  { icon: ShieldCheck, title: 'Verified students', desc: 'Checked against the college list.', bg: '#FFC83D' },
                   { icon: Users, title: 'You approve', desc: 'Accept or decline every seat request.', bg: '#C9E265' },
                   { icon: MessageSquare, title: 'Member-only chat', desc: 'Coordinate pickup, bags & who books.', bg: '#ECE7FF' },
                   { icon: Wallet, title: 'Auto fare split', desc: 'Exact integer paise, zero rounding fights.', bg: '#FFFFFF' },
@@ -509,10 +509,15 @@ export default function OnboardingFlow({
 
           {mode === 'signup' && (
             <form onSubmit={handleSignup} className="space-y-3.5">
+              {errors.form && (
+                <p role="alert" className="rounded-xl border-2 border-[#111111] bg-[#FF4F7B] p-3 text-sm font-bold text-[#111111]">
+                  {errors.form}
+                </p>
+              )}
               <div>
                 <h2 className="font-display text-2xl font-extrabold text-[#111111]">Join your campus</h2>
                 <p className="mt-0.5 text-xs text-[#4A4842]">
-                  Any email works if your college recognizes it (like <span className="font-mono font-bold">sneha.iyer@gmail.com</span> with roll <span className="font-mono font-bold">23IT118</span>), or upload your ID card for admin approval.
+                  Use the roll number and email that your college has on record. We check them before sending a code.
                 </p>
               </div>
               <Input label="Full name" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Sneha Iyer" error={errors.fullName} shakeKey={shake} required />

@@ -14,7 +14,7 @@ Students heading to the airport, railway station or other places often pay for a
 
 ## 🟡 Solution
 
-lessgoo connects verified students of the same college. Sign up and upload your college ID, then post a trip or request a seat on one. The group chats in the app, and the fare is split between them.
+lessgoo connects verified students of the same college. Sign up with the roll number and email your college has on record, then post a trip or request a seat on one. The group chats in the app, and the fare is split between them.
 
 ## 🎬 Demo
 
@@ -24,7 +24,7 @@ lessgoo connects verified students of the same college. Sign up and upload your 
 
 <img src="docs/features.svg" alt="Verified only, shared trips, fare split, female-only rides" width="100%">
 
-- **Verified only:** email code and college ID check.
+- **Verified only:** college list check and email code.
 - **Shared trips:** post a ride or request a seat, with group chat.
 - **Fare split:** exact shares, marked as paid.
 - **Female only:** rides hidden from male accounts.
