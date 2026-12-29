@@ -20,6 +20,13 @@ lessgoo connects verified students of the same college. Sign up with the roll nu
 
 **[Try the live app](https://lessgoo-q6oy.onrender.com)**. The free server sleeps when idle, so the first visit can take about a minute.
 
+- **Quickest way in:** tap one of the demo accounts on the login screen.
+- **Signup screen:** sample college entries fill in the form with one tap. Their verification codes go to the team inbox.
+
+## 📄 Documentation
+
+**[Read the product case study (PDF)](docs/lessgoo_documentation.pdf)**: research, user journey, interface walkthrough, architecture and limitations.
+
 ## ✨ Key features
 
 <img src="docs/features.svg" alt="Verified only, shared trips, fare split, female-only rides" width="100%">
@@ -28,6 +35,34 @@ lessgoo connects verified students of the same college. Sign up with the roll nu
 - **Shared trips:** post a ride or request a seat, with group chat.
 - **Fare split:** exact shares, marked as paid.
 - **Female only:** rides hidden from male accounts.
+
+<details>
+<summary><b>See all features</b></summary>
+
+**Account**
+- College list check before the email code is sent.
+- Password reset, and one-tap sample entries on signup.
+
+**Trips**
+- Post, search, request, accept, decline, withdraw, leave and cancel.
+- Riders reconfirm when the host changes a trip.
+- Ride alerts and in-app notifications.
+- Open Uber or Rapido, and share ride details on WhatsApp.
+
+**Money**
+- Fare split with each share marked paid.
+- The final fare can be entered once after departure, up to 20% above the agreed fare.
+
+**Safety**
+- SOS button to call 112 and share your location.
+- Optional safety check-ins.
+- Block and report other users.
+
+**Admin and app**
+- Admin panel for ID reviews, reports, user suspension and locations.
+- Installable on phones, with an offline indicator.
+
+</details>
 
 ## 🟣 Built with
 
@@ -70,7 +105,7 @@ Open http://localhost:3000. To deploy, see [TEAM_GUIDE.md](TEAM_GUIDE.md).
 | Member | Work |
 |---|---|
 | Bhavitha Sri Devarakonda | Django settings, database models, seed data |
-| Purohit Shripriya | Signup, login, ID upload, admin APIs |
+| Purohit Shripriya | Signup, login, admin APIs, ride-day tools, final fare |
 | Bommu Akhil (lead) | Trips, fare split, chat, safety APIs |
 | G Meghana Reddy | React screens, animations, PWA |
 
