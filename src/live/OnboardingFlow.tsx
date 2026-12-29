@@ -17,6 +17,16 @@ import { PWAInstallButton } from './PWAInstallButton';
 import type { Gender, LocationItem, User } from './types';
 import { Badge, Button, Card, Chip, Input, useToast } from './ui';
 
+// Test entries only: the +alias addresses all deliver to one team inbox.
+const SAMPLE_STUDENTS: { name: string; roll: string; email: string; collegeId: string; college: string; gender: Gender }[] = [
+  { name: 'Sneha Iyer', roll: '23IT118', email: 'bhavithasridevarakonda+sneha@gmail.com', collegeId: 'col-ace', college: 'ACE Engineering College', gender: 'FEMALE' },
+  { name: 'Meera Patel', roll: '23CS210', email: 'bhavithasridevarakonda+meera@gmail.com', collegeId: 'col-ace', college: 'ACE Engineering College', gender: 'FEMALE' },
+  { name: 'Ishita Banerjee', roll: '23AI104', email: 'bhavithasridevarakonda+ishita@gmail.com', collegeId: 'col-ace', college: 'ACE Engineering College', gender: 'FEMALE' },
+  { name: 'Raghavender Rao', roll: '23CB102', email: 'bhavithasridevarakonda+raghav@gmail.com', collegeId: 'col-cbit', college: 'CBIT', gender: 'MALE' },
+  { name: 'Abhinav Reddy', roll: '23VN101', email: 'bhavithasridevarakonda+abhinav@gmail.com', collegeId: 'col-vnrvjiet', college: 'VNRVJIET', gender: 'MALE' },
+];
+
+
 type FlowStep = 'splash' | 'pitch1' | 'pitch2' | 'auth';
 type AuthMode = 'login' | 'signup' | 'otp' | 'forgot' | 'reset' | 'pending';
 
@@ -509,6 +519,28 @@ export default function OnboardingFlow({
 
           {mode === 'signup' && (
             <form onSubmit={handleSignup} className="space-y-3.5">
+              <details className="mb-3.5 rounded-xl border-2 border-[#111111] p-3">
+                <summary className="cursor-pointer text-sm font-bold">Sample college entries (tap to autofill)</summary>
+                <div className="mt-2 space-y-2">
+                  {SAMPLE_STUDENTS.map((st) => (
+                    <button
+                      key={st.roll}
+                      type="button"
+                      className="block w-full rounded-lg border border-[#111111]/30 bg-white p-2 text-left text-[#111111]"
+                      onClick={() => {
+                        setFullName(st.name);
+                        setRollNumber(st.roll);
+                        setEmail(st.email);
+                        setCollegeId(st.collegeId);
+                        setGender(st.gender);
+                      }}
+                    >
+                      <span className="block text-sm font-bold">{st.name} · {st.roll} ({st.college})</span>
+                      <span className="block break-all font-mono text-xs">{st.email}</span>
+                    </button>
+                  ))}
+                </div>
+              </details>
               {errors.form && (
                 <p role="alert" className="rounded-xl border-2 border-[#111111] bg-[#FF4F7B] p-3 text-sm font-bold text-[#111111]">
                   {errors.form}
