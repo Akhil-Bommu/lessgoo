@@ -23,6 +23,16 @@ lessgoo connects verified students of the same college. Sign up with the roll nu
 - **Quickest way in:** tap one of the demo accounts on the login screen.
 - **Signup screen:** sample college entries fill in the form with one tap. Their verification codes go to the team inbox.
 
+
+
+
+
+
+https://github.com/user-attachments/assets/1b2cb18c-e6f8-49cf-9bb5-c37ac241ddb7
+
+
+
+
 ## 📄 Documentation
 
 **[Read the product case study (PDF)](docs/lessgoo_documentation.pdf)**: research, user journey, interface walkthrough, architecture and limitations.
